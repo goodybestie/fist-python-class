@@ -356,7 +356,7 @@ Keys must be unique and immutable(e.g, strings, numbers, or tuples), while value
 # print(students)
 # students["age"]=30
 # print(students)
-students={"name":"Goodness", "age":35, "country":"Nigeria", "beautiful":True, "height":1.5}
+# students={"name":"Goodness", "age":35, "country":"Nigeria", "beautiful":True, "height":1.5}
 # print(students["country"])
 # del students["height"]
 # print(students)
@@ -370,21 +370,385 @@ students={"name":"Goodness", "age":35, "country":"Nigeria", "beautiful":True, "h
 # print(item)
 
 #iterating over dictionaries
-for key in students.keys():
-    print(key)
-for value in students.values():
-    print(value)
-for item in students.items():
-    print(item)
+# for key in students.keys():
+#     print(key)
+# for value in students.values():
+#     print(value)
+# for item in students.items():
+#     print(item)
     
 #nested dictionaries
-collection_students={
-    "students1":{"name":"Goodness", "age":35, "country":"Nigeria", "beautiful":True, "height":1.5},
-    "students2":{"name":"Goodness", "age":35, "country":"Nigeria", "beautiful":True, "height":1.5},
-    "students3":{"name":"Goodness", "age":35, "country":"Nigeria", "beautiful":True, "height":1.5},
-}
+# collection_students={
+#     "students1":{"name":"Goodness", "age":35, "country":"Nigeria", "beautiful":True, "height":1.5},
+#     "students2":{"name":"Goodness", "age":35, "country":"Nigeria", "beautiful":True, "height":1.5},
+#     "students3":{"name":"Goodness", "age":35, "country":"Nigeria", "beautiful":True, "height":1.5},
+# }
 
 #iterating over student dictionary
 
-for student_key, student_info in students.items():
-    print(f" key: {student_key}, info: {student_info}")
+# for student_key, student_info in students.items():
+#     print(f" key: {student_key}, info: {student_info}")
+
+'''
+sets are a built-in data type in python used to storecollections of unique items. 
+They are unordered, meaning that the elements do not follow a specific order,
+and they do not allow duplicate elements. sets are useful for membership tests,
+ eliminating duplicate entries 
+and performing mathematical set of operations like union, intersection, 
+difference, and symmetric difference.
+
+
+'''
+# lst_set={1, 2,3,4,5,6,6}
+# print(lst_set)
+# print(type(lst_set))
+
+#do not allow duplicate element
+#membership test
+# print(1 and 6 in lst_set)
+# print(8 in lst_set)
+# print(3 in lst_set)
+
+# lst_set={1, 2,3,4,5,6}
+
+#modifying set element
+#Basic set operation
+#Adding and removing elements
+# lst_set.add(7)
+# print(lst_set)
+#removing set
+# lst_set.remove(8)
+# print(lst_set)
+
+#discard method
+# lst_set.discard(10)
+# print(lst_set)
+
+#pop method
+# lst_set.pop()
+# print(lst_set)
+#clear method
+# lst_set.clear()
+# print(lst_set)
+
+#mathematical operation
+lst1={1,2,3,4,5,6}
+lst2={4,5,6,7,8}
+
+#union(combine both element together)
+union_set= lst1.union(lst2)
+# lst2.union(lst1)
+# print(union_set)
+
+#intersection(return element that are common with each other)
+intersection_set = lst1.intersection(lst2)
+# print(intersection_set)
+
+# intersectionupdate_set = lst1.intersection_update(lst2)
+# print(intersectionupdate_set)
+
+#difference
+# diff_set = lst1.difference(lst2)
+# print(diff_set)
+
+# #difference_update
+# diffupdate_set=lst1.difference_update(lst2)
+# print(diffupdate_set)
+
+#symmetric difference
+# symmetric difference
+# (common element are being removed from both element i.e unique element remain)
+
+# symmetric_set=lst1.symmetric_difference(lst2)
+# print(symmetric_set)
+
+'''
+Quick decision table
+Situation	Best                        choice	Why
+A shopping cart	list	order matters, duplicates allowed
+One cake's details	dict	fields have names
+A size: (name, inches, price)	tuple	fixed, shouldn't change
+Unique categories / tags	set	no duplicates, fast checks
+All cakes on the menu	list of dicts	many records with named fields
+Find a cake's price by name, fast	dict {name: price}	instant lookup
+'''
+
+'''
+import json loads Python's JSON tool.
+json.dump(what, where) means "dump (save) this data into this file."
+
+dump = put it in the file (like dumping things into a box)
+load = take it out of the file
+'''
+#writing json file
+# import json
+# #jsonlist
+# scores=[100, 200, 300]
+
+# with open('studentscore.json', "w") as jsonfile:
+#     json.dump(scores, jsonfile)
+
+# with open('studentscore.json','r') as file:
+#    content = json.load(file)
+#    print(content)
+
+#json dictionary
+import json
+student_details={'name':'Goody','country':'nigeria','state':'akwa-ibom'}
+
+# with open("student_file", 'w') as file:
+#     json.dump(student_details, file)
+# with open("student_file", 'r') as file:
+#     content=json.load(file)
+#     print(content['name'], content['country'], content['state'])
+
+#jsonnesteddictionary
+# student_details=[{'name':'Goody','country':'nigeria','state':'akwa-ibom'},
+#                  {'name':'Goody','country':'nigeria','state':'akwa-ibom'},
+#                  {'name':'Goody','country':'nigeria','state':'akwa-ibom'}]
+
+# with open("student_file", 'w') as file:
+#     json.dump(student_details, file, indent=2 )
+
+# with open("student_file", 'r') as file:
+#     content=json.load(file)
+
+#     for s in content:
+#         print(s['name'], s['country'], s['state'])
+
+
+import csv
+# student=[
+#     {"name": "Ada",   "score": 45},
+#     {"name": "Bola",  "score": 78},
+#     {"name": "Chidi", "score": 90},
+# ]
+
+
+'''
+The idea
+
+A CSV file is a table, and a table is just rows. Each row can be a list:
+'''
+
+#method one of  writing a csv file
+
+# with open('table_csv.csv', 'w', newline="") as file:
+#     writer = csv.writer(file)
+#     writer.writerow(["name","age"])
+#     writer.writerow(["goody","20"])
+#     writer.writerow(["ada","19"])
+
+#method two of writing a csv file
+# student=[
+#     ['name', 'age'],
+#     ["goody", '20'],
+#     ['ada', '19'] ]                  
+
+# with open('table_csv.csv', 'w', newline="") as file:
+#     writer = csv.writer(file)
+#     writer.writerows(student)
+
+# with open('table_csv.csv', 'r',) as file:
+#    reader = csv.reader(file)
+#    header = next(reader)
+#    student=[[name, int(age)] for name, age in reader]
+#    print(header)
+#    print(student)
+
+
+
+# student=[
+#     {"name": "Ada",   "score": 45},
+#     {"name": "Bola",  "score": 78},
+#     {"name": "Chidi", "score": 90},
+# ]
+
+# with open('student_detail.csv', 'w', newline="") as file:
+#     writer = csv.DictWriter(file, fieldnames=['name', 'score'])
+#     writer.writeheader()
+#     writer.writerows(student)
+
+# with open('student_detail.csv', 'r') as file:
+#     reader = csv.DictReader(file)
+#     header = reader.fieldnames
+#     details = [[row['name'], int(row["score"])] for row in reader]
+#     print(header)
+#     print(details)
+
+
+
+'''
+5. Problem three: other programs need to read your data
+
+This is the biggest reason JSON and CSV matter in the real world.
+
+Your data rarely stays inside one Python program. It needs to travel to:
+
+a website written in JavaScript (your Next.js sites!)
+a mobile app written in Kotlin or Swift
+Excel or Google Sheets
+another company's system, like Paystack
+a person who just wants to open the file and read it
+
+None of these understand Python's internal memory structure. Even another Python program can't read your RAM.
+
+So everyone needs a shared language, a format that any program in any programming language can read and write.
+
+JSON and CSV are shared languages for data. Python, JavaScript, Java, PHP, Excel, databases: they can all read them.
+
+Comparison: Nigeria has hundreds of languages. When an Igbo speaker and a Yoruba speaker do business, they often use
+ English or Pidgin, a common language both understand. 
+JSON and CSV are the "Pidgin" of computers: not anybody's native format, but everybody understands them
+
+
+CSV is used far beyond database downloads. Here are its main jobs, with real examples.
+
+1. Exporting data (downloading)
+
+Getting data out of a system so people can open it in Excel:
+
+Bank statements: GTBank, Opay, Kuda etc. let you download transactions as CSV.
+Paystack / Flutterwave: businesses export all their payments as CSV for accounting.
+School portals: download a class's results.
+Shop dashboards: "download this month's orders" 
+
+2. Importing data (uploading in bulk)
+
+The opposite direction: putting many records into a system at once instead of typing them one by one:
+
+Schools: upload 500 new students from an Excel sheet instead of entering each by hand.
+Online shops (Shopify, Jumia sellers): upload hundreds of products with prices at once.
+Email marketing (Mailchimp): upload a contact list of customers.
+Phone contacts: Google Contacts imports and exports CSV.
+Payroll: upload staff names, account numbers and salaries to pay everyone at once.
+3. Moving data between different systems (migration)
+
+Two programs that can't talk to each other can both read CSV:
+
+A business switches from one accounting app to another: export CSV from the old one, import into the new one.
+Moving data from Excel into a database, or from one database to another.
+
+CSV works as a neutral middle format that almost every system accepts.
+
+4. Data analysis and data science
+
+This is one of the biggest uses. Almost every dataset starts as a CSV:
+
+Government and public data: population figures, election results, COVID statistics.
+Kaggle (a data science website): thousands of free CSV datasets to practise with.
+Python's pandas library (you'll meet it later) loads a CSV in one line:
+import pandas as pd
+data = pd.read_csv("sales.csv")
+Analysts use CSVs to answer questions like "which product sold most in December?"
+5. Machine learning / AI
+
+Training data for AI models is very often stored in CSV files: for example house sizes and prices, 
+used to train a model that predicts prices.
+
+6. Reports and record keeping
+Attendance lists, exam results, inventory/stock records, sales reports.
+Many small businesses keep their records in spreadsheets, which are easily saved as CSV.
+'''
+
+    
+
+ 
+   # skip the header
+# each row is a list of STRINGS
+#CSV is just text and doesn't remember types. Everything comes back as a string:
+
+# reader = csv.reader(file)     # bookmark at row 1
+
+# header = next(reader)         # take row 1 → ['name', 'country', 'score']
+                              # bookmark now at row 2
+
+# for row in reader:            # loop starts from where the bookmark is: row 2
+    # print(row)
+   
+'''
+Functions in Python
+1.  Introduction to Functions
+2.  Defining Functions
+3.  Calling Functions
+4.  Function Parameters
+5.  Default Parameters
+6.  Variable Length Arguments
+7.  Return Statement
+
+Definition:
+A function is a block of code that performs a specific task.
+ Functions help in organizing code, reusing code and improving readability.
+'''
+#function basic syntax
+#syntax
+def function_name(parameters):
+    '''Docstring'''
+    #Function body
+    return expression
+
+#defining function
+# def greetings(name):
+#     '''this functions welcome student into python class'''
+#     print(f'{name} welcome to python class')
+
+#calling function
+# greetings("goodness")
+
+# def even_number(num):
+#     if num%2==0:
+#         print(f'{num} is an even num')
+#     else:
+#         print('this is odd numm')
+# even_number(24)
+
+#function parameter
+# def add(a, b):
+#     sum= a + b
+#     print(sum)
+# add(2, 4)
+
+# def multiply():
+#     total = 100 * 2
+#     return total
+
+
+# def divistion(c, d):
+#     return c//d
+# result=divistion(10, 5)
+# print(result)
+
+# #Default Parameters
+
+# def greetings(name="goodness"):
+#     print(name)
+# greetings()
+
+#variable length argument
+
+#positional argument
+#  * refrerces postional argument
+
+def positional_arg(*position):
+    print(position)
+positional_arg(1,2,3,4,5,6,'krish', True)
+
+#The * packs all the positional arguments into one tuple. It's tuple packing.
+
+#keywords argument makes use double **
+def student_details(**details):
+    print(details)
+student_details(name='goodness', state='akwaibom', score=78)
+
+#combination of both argument
+def combination_argument(*position, **details):
+    print(f'this is positional argument {position} this is keyword argument {details} ')
+combination_argument(1,2,3,4,5,6,'krish', True, name='goodness', state='akwaibom', score=78 )
+
+#return statement
+#The return statement ends a function and sends a value back to the place where the function was called.
+def add(a, b):
+   return a + b #function ends here
+# result= add(2, 4)
+# print(result)
+print(add(2, 4))
