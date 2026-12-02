@@ -493,8 +493,10 @@ load = take it out of the file
 #    print(content)
 
 #json dictionary
-import json
-student_details={'name':'Goody','country':'nigeria','state':'akwa-ibom'}
+# import json
+
+# from pythonfunction import local_variable
+# student_details={'name':'Goody','country':'nigeria','state':'akwa-ibom'}
 
 # with open("student_file", 'w') as file:
 #     json.dump(student_details, file)
@@ -729,26 +731,175 @@ def function_name(parameters):
 #positional argument
 #  * refrerces postional argument
 
-def positional_arg(*position):
-    print(position)
-positional_arg(1,2,3,4,5,6,'krish', True)
+# def positional_arg(*position):
+#     print(position)
+# positional_arg(1,2,3,4,5,6,'krish', True)
 
 #The * packs all the positional arguments into one tuple. It's tuple packing.
 
 #keywords argument makes use double **
-def student_details(**details):
-    print(details)
-student_details(name='goodness', state='akwaibom', score=78)
+# def student_details(**details):
+#     print(details)
+# student_details(name='goodness', state='akwaibom', score=78)
 
 #combination of both argument
-def combination_argument(*position, **details):
-    print(f'this is positional argument {position} this is keyword argument {details} ')
-combination_argument(1,2,3,4,5,6,'krish', True, name='goodness', state='akwaibom', score=78 )
+# def combination_argument(*position, **details):
+#     print(f'this is positional argument {position} this is keyword argument {details} ')
+# combination_argument(1,2,3,4,5,6,'krish', True, name='goodness', state='akwaibom', score=78 )
 
 #return statement
 #The return statement ends a function and sends a value back to the place where the function was called.
-def add(a, b):
-   return a + b #function ends here
-# result= add(2, 4)
-# print(result)
-print(add(2, 4))
+# def add(a, b):
+#    return a + b #function ends here
+# # result= add(2, 4)
+# # print(result)
+# print(add(2, 4))
+
+'''
+Lambda functions in python
+lambda functions are small anonymous functions defined using the lambda keyword.
+they can have any number of arguments but only one expressions. 
+They are commonly used for short operations or as argument to higher-order functions.
+
+
+Anonymous functions are functions that are defined without a name.
+is basically a function without a name. It is also called a lambda function.
+'''
+
+#syntax
+# lambda arguments: expression
+
+# lambda_example = lambda a, b: a + b
+# print(lambda_example(2, 4))
+
+# #multiple expression using tuple
+# lambda_example = lambda a, b:(a + b, a*b, a-b)
+# print(type(lambda_example(2, 4)))
+
+
+#regular function that print out my name
+# def my_name(name):
+#     print('my name is', name)
+# my_name('goodness')
+
+#write a lambda function that print out your name
+# name= lambda name: name
+# my_name='goodness'
+# print(name(my_name))
+
+#multiple argument with lambda function
+# multiple_argument= lambda a, b, c, d: a+b+c-d 
+# print(multiple_argument(2, 4, 6, 8))  
+
+
+#using lambda function to square each number in the list
+'''
+The map() function applies a given function to all items in
+an input list (or any other iterable) and returns a map object (an iterator).
+this is particularly useful for transforming data
+in a list comprehensively.
+'''
+#map(function, iterable)
+
+#method one
+
+# number_list = [2]  #input list
+
+# squared_numbers = lambda x: x**2  #function
+# sum = list(map(squared_numbers, number_list))
+# print(sum)
+
+# #method 2
+# num=['1', '2', '3', '4']
+# print(list(map(lambda x: x**2, number_list)))
+
+# #using map to convert string to int
+# num=['1', '2', '3', '4']
+# print(list(map(int, num)))
+
+# # print(list(map(lambda x: x**2, num)))
+
+# #map convert words to uppercase
+# words=['goody']
+# print(list(map(lambda word: word.upper(), words)))
+# print(list(map(str.upper, words)))
+
+# #lambda function with dictionary
+# student = [{'name': 'Goodness', 'age': 20, 'score': 78},
+#            {'name': 'Inyene', 'age': 25, 'score': 88},
+#            {'name': 'Goodnews', 'age': 30, 'score': 98}]
+
+
+
+# print(list(map(lambda x: x['age']>20, student)))  #map act with true or false
+
+
+'''
+filter function
+The filter() function constructs an iterator from elements of an iterable for which a function returns True.
+It is used to filter out items from a list(or any other iterable) based on a condition.
+The filter() function takes two arguments: a function and an iterable.
+'''
+#lambda function with dictionary
+student = [{'name': 'Goodness', 'age': 20, 'score': 78},
+           {'name': 'Inyene', 'age': 25, 'score': 88},
+           {'name': 'Goodnews', 'age': 30, 'score': 98}]
+
+
+
+print(list(filter(lambda x: x['age']>20, student))) 
+
+number_list = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] 
+
+print(list(filter(lambda even_number:even_number%2==0, number_list)))  #filter act with true or false)))
+
+
+# print(type(num))
+
+# set()
+# list()
+
+
+
+
+
+
+
+
+
+
+#scope
+#local scope: variable declared inside a function is local to that function
+#  and cannot be accessed outside the function
+
+# def local_scope():
+#     local_variable = "I am a local variable"
+#     print(local_variable)
+
+# local_scope()
+
+#another example of local scope
+
+# def local_scope_example(name):
+#     local_variable = f"I am a local variable, {name}"
+#     print(local_variable)
+# local_scope_example("Goodness")s                                                                                    
+
+
+#iterating over list
+
+
+# scores = [50, 60, 70, 80, 90, 100]
+# #long method
+# # names = ['ada', 'tunde', 'chioma']. Which line makes ['ADA', 'TUNDE', 'CHIOMA']?
+
+
+# # for score in scores:
+# #     if score >= 50:
+# #         print(score)
+# #short method
+# #with conditional logic [expression for item in iterable if condition]
+# total_score =[score for score in scores if score >= 50]
+# print(total_score)
+
+
