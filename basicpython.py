@@ -841,17 +841,18 @@ It is used to filter out items from a list(or any other iterable) based on a con
 The filter() function takes two arguments: a function and an iterable.
 '''
 #lambda function with dictionary
-student = [{'name': 'Goodness', 'age': 20, 'score': 78},
-           {'name': 'Inyene', 'age': 25, 'score': 88},
-           {'name': 'Goodnews', 'age': 30, 'score': 98}]
+# student = [{'name': 'Goodness', 'age': 20, 'score': 78},
+#            {'name': 'Inyene', 'age': 25, 'score': 88},
+#            {'name': 'Goodnews', 'age': 30, 'score': 98}]
 
 
 
-print(list(filter(lambda x: x['age']>20, student))) 
 
-number_list = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] 
+# print(list(filter(lambda x: x['age']>20, student))) 
 
-print(list(filter(lambda even_number:even_number%2==0, number_list)))  #filter act with true or false)))
+# number_list = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] 
+
+# print(list(filter(lambda even_number:even_number%2==0, number_list)))  #filter act with true or false)))
 
 
 # print(type(num))
@@ -859,9 +860,163 @@ print(list(filter(lambda even_number:even_number%2==0, number_list)))  #filter a
 # set()
 # list()
 
+#scope is a variable that exits in the area of your code where it was created. It can be local or global.
+#local variable
+# def local_variable():
+#     total = 100 + 200 #local variable is declared inside a function and can only be accessed inside the function
+#     print(total)
+# local_variable()
 
 
 
+#global variable a variable that is declared outside a function and can be accessed anywhere in the code.
+# num = 13
+# def global_variable():
+#     print(num) #global variable can be accessed inside a function   
+# global_variable()
+
+
+
+# num = 16
+# def print_global_variable(num):
+#     return num
+# print_global_variable(6)
+# print(num)
+
+#decompostion
+'''
+Big job: "Print a student's report: average of their scores and their grade."
+
+That's too much to think about at once, so split it:
+
+Job 1: work out the average
+Job 2: turn the average into a grade
+Job 3: put it together and print the report
+'''
+
+# def student_average(score):
+#     return sum(score) // len(score)
+    
+
+# def student_grade(grade):
+#     if grade >= 70:
+#        return 'A'
+#     elif grade >= 50:
+#         return "C"
+#     else:
+#         return "F"
+    
+# def student_report(name, scores):
+#     average = student_average(scores)
+#     grade = student_grade(average)
+#     print(name, average, grade)
+# student_report('ada', [45, 50, 60, 70, 100, 100])
+
+
+# '''
+# Problem: A teacher records attendance for a student as a list of 1s (present) and 0s (absent). 
+# The program counts the days present, calculates the attendance percentage, 
+# and gives the message "Good attendance" if it's 75% or more, otherwise "Poor attendance".
+
+# 1. records attendance()
+# 2. attendance_percentage()
+# 3. attendance_message()
+# 4. attendance_report()
+
+# '''
+# count = [0,1,1,0,1,0,1,0]
+
+# def records_attendance(records):
+#     return records.count(1)  #4
+
+# def attendance_percentage(present, total):
+#     return present / total 
+
+# def attendance_message(rate):
+#     if rate >= 75:
+#         return 'Good attendance'
+#     return 'Poor attendance'
+
+# def attendance_report(records):
+#     present= records_attendance(records)
+#     rate = attendance_percentage(present, len(records))
+#     return attendance_message(rate)
+# print(attendance_report(count))
+
+# '''
+# A student buys some pens. 
+# Calculate the cost (price × number of pens), add ₦100 for a nylon bag, then print "You pay ₦___".
+# '''
+# def calculate_pen():
+#    return 100 * 5
+
+# def add_pen():
+#    return calculate_pen() + 100 
+
+# def total():
+#     sum = add_pen()
+#     print(f'you pay N{sum}') 
+# total()
+
+
+
+# def function_name(name):
+#     print( name)
+# function_name('goody')
+
+
+# def calculate_pen( quantity):
+#     price = int(input('Enter quantity of pen'))
+#     return price * quantity
+
+
+# def add_bag(cost):
+#     return cost + 100
+
+
+# def show_bill(quantity):
+#     cost = calculate_pen( quantity)
+#     total = add_bag(cost)
+#     print(f"You pay N{total}")
+# show_bill(100)
+
+
+
+
+
+
+
+'''
+Comparison: think of a school.
+
+A classroom whiteboard: notes written there are only for that classroom. Students in another 
+class can't see them, and the board is wiped when class ends.
+The school noticeboard at the entrance: everyone in the school can read it.
+
+In Python:
+
+the whiteboard = local scope (inside a function)
+the noticeboard = global scope (the main part of your file)
+'''
+
+
+'''
+One story: a restaurant 🍲
+
+A restaurant has to serve jollof rice with chicken. That's a big job, so:
+
+The manager splits the job among staff: one person cooks rice, one fries chicken, one plates the food. → Decomposition
+The customer just orders "jollof and chicken" and gets a plate. 
+They never see the kitchen or know the recipe. → Abstraction
+Each cook has their own station with their own pot and notes.
+ The rice cook's pot is not the chicken cook's pot. What happens at one station stays there. → Scope
+'''
+'''
+One-line definitions to remember (and teach)
+Decomposition: break a big problem into small functions.
+Abstraction: use a function by its name, without knowing its insides.
+Scope: a variable only exists in the part of the code where it was created.
+'''
 
 
 
@@ -903,3 +1058,74 @@ print(list(filter(lambda even_number:even_number%2==0, number_list)))  #filter a
 # print(total_score)
 
 
+# def multiple_argument(name, age):
+#     print(age, name)
+# multiple_argument(30, 'goodness')
+
+# def add(a, b):
+#     a + b
+
+# print(add(2, 3))
+
+# words = ["banana", "kiwi", "apple"]
+# print(sorted(words, key=lambda w: len(w)))
+
+#sorted method sorts the list in ascending order by default.
+#sorted method takes a key parameter that allows you to specify a function to be called on each
+#  list element prior to making comparisons.
+
+#how many parameters does sorted method take?
+#  sorted method takes two parameters,
+#  the iterable to be sorted and an optional key function that specifies a 
+# function to be called on each list element prior to making comparisons.
+#so key is a parameter of sorted method that takes a function as its value.
+
+# x = 0
+
+# if x:
+#     print("yes")
+# else:
+#     print("no")
+'''
+"Failure" in Python usually means an exception, an error that stops the program.
+ValueError    KeyError    NameError    FileNotFoundError    ZeroDivisionError
+'''
+#syntax pattern:
+# try:
+#     # code that might fail
+# except SomeError:
+#     # code to handle the error
+
+try:
+    num = int('hello')
+    print(num)
+except ValueError:
+    print("That's not a number!")
+
+try:
+    num = hello
+    print(num)
+except NameError:
+    print("wrong naming")
+
+#handle multiple exceptions error
+
+# try:
+#     input = int(input("Enter a number: "))
+#     num = 10 / input
+#     print(num)
+# except ValueError:
+#     print("That's not a number!")
+# except ZeroDivisionError:
+#     print("You can't divide by zero!")
+
+
+#code that executes only if no exception occurs or were raised.
+try:
+    input = int(input("Enter a number: "))
+except ValueError:
+    print("That's not a number!")
+    # the else clause is excuted after the try clause completes successfully and no exception is raised.
+else:
+    print("You entered a valid number:", input)
+finally: print("This block always executes, regardless of exceptions.")

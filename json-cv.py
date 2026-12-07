@@ -129,3 +129,5 @@ with open('students_csv.csv', 'r') as file:
     student = [[row["name"], int(row['score'])] for row in reader]
     print(header)
     print(student)
+
+
