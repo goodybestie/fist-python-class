@@ -1086,6 +1086,19 @@ Scope: a variable only exists in the part of the code where it was created.
 #     print("yes")
 # else:
 #     print("no")
+
+
+
+
+'''
+Understanding Exceptions
+Exception handling in Python allows you to handle errors gracefully and take corrective actions without
+stopping the excution of the program. This lesson will cover the basics of exceptions, including how to use except, else and finnaly blocks
+
+What are Exceptions?
+exceptions are events that disrupt the normal flow of a program. They occur whn an error is encountered during program execution. 
+Common exceptions include.
+'''
 '''
 "Failure" in Python usually means an exception, an error that stops the program.
 ValueError    KeyError    NameError    FileNotFoundError    ZeroDivisionError
@@ -1096,17 +1109,17 @@ ValueError    KeyError    NameError    FileNotFoundError    ZeroDivisionError
 # except SomeError:
 #     # code to handle the error
 
-try:
-    num = int('hello')
-    print(num)
-except ValueError:
-    print("That's not a number!")
+# try:
+#     num = int('hello')
+#     print(num)
+# except ValueError:
+#     print("That's not a number!")
 
-try:
-    num = hello
-    print(num)
-except NameError:
-    print("wrong naming")
+# try:
+#     num = hello
+#     print(num)
+# except NameError:
+#     print("wrong naming")
 
 #handle multiple exceptions error
 
@@ -1121,11 +1134,142 @@ except NameError:
 
 
 #code that executes only if no exception occurs or were raised.
-try:
-    input = int(input("Enter a number: "))
-except ValueError:
-    print("That's not a number!")
-    # the else clause is excuted after the try clause completes successfully and no exception is raised.
-else:
-    print("You entered a valid number:", input)
-finally: print("This block always executes, regardless of exceptions.")
+# try:
+#     input = int(input("Enter a number: "))
+# except ValueError:
+#     print("That's not a number!")
+#     # the else clause is excuted after the try clause completes successfully and no exception is raised.
+# else:
+#     print("You entered a valid number:", input)
+# finally: print("This block always executes, regardless of exceptions.")
+
+
+'''
+pathlib: working with file paths
+'''
+from pathlib import Path
+
+# p = Path("note.tsx")
+# print(p.exists())
+# p.write_text('hello')
+# print(p.exists())
+# print(p.read_text())
+# print(p.name)
+# print(p.stem)
+# print(p.suffix) 
+
+# new_folder = Path('python-class')
+# new_folder.mkdir(parents=True, exist_ok=True)  #make directory creates new folder
+# file = new_folder / 'student.txt' #create a newfile for an existing folder
+# file.write_text('hello')
+
+# print(p.exists())
+#pathlib API
+# try:
+#     p = Path("note.tsx")
+#     p.read_text()
+#     print('successful')
+# except  FileNotFoundError:
+#         print('fail to execute')
+
+#datetime API
+
+import datetime
+
+#date
+# my_date = datetime.date(2026, 12, 11)
+# print(my_date)
+# today = datetime.date.today()
+# print(today)
+
+# time = datetime.datetime("03, 34, 01")
+# print(time)
+
+# today_time=datetime.datetime.now()
+# print(today_time)
+
+# now = today_time.strftime('%H:%M:%S')
+# print(now)
+
+#datetime api
+
+# try:
+#     datetime.datetime.strptime("25-12-2026", "%d/%m/%Y")  #year must be capital letter
+#     print('correct todays date')
+# except ValueError:
+#     print('value error')
+
+# import json
+
+# try:
+#     json.load('hello')
+#     print('correct')
+# except:
+#     print('wrong syntax')
+
+
+'''
+os doesn't read or write files itself. It only builds the path and makes folders. 
+To read and write, you use Python's built-in open() with the path os built for you.
+'''
+#os environment
+import os
+
+# os.makedirs('notes', exist_ok=True)  #meaning it okay if it already exists
+
+#creating a file path
+# path = os.path.join('school', 'student.tsx')
+# print(path)
+
+#os envronment
+'''
+Why do we need this?
+
+To keep secrets out of the code.
+
+Imagine your program uses a password or a Paystack key. 
+If you write it inside the code and share the code on GitHub, everyone can see it. 
+
+Instead, the password goes in an environment variable on your computer, and the code just reads it:
+'''
+
+'''
+System-ish APIs: talking to the machine and to other programs on it
+'''
+# print(os.environ.get('USERNAME'))
+# print(os.environ.get('COMPUTERNAME'))
+# print(os.environ.get('MY_PASSWORD'))
+# print(os.environ.get('SCHOOL_NAME'))
+# print(os.environ.get('RAM'))
+
+import time
+
+# time.sleep(3)  
+# print('go to bed')
+
+#subprocess or a thin process
+import subprocess
+import sys
+
+
+'''
+Line by line:
+
+Code	                                Meaning
+subprocess.run([...])               	run another program
+[sys.executable, "--version"]	        the program (Python itself) + what to tell it (--version)
+capture_output=True	                    catch the program's answer instead of just showing it
+text=True                              	give the answer as normal text
+result.stdout                       	the program's answer
+result.returncode                   	0 = success; any other number = it failed
+'''
+
+# this is the same as typing python version in your terminal
+result = subprocess.run([sys.executable, '--version'], capture_output=True, text=True)
+
+print(result.stdout)
+print(result.returncode)
+
+
+# start = time.perf_counter() #start the stopwatch
+# print(start)

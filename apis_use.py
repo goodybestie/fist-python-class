@@ -75,22 +75,111 @@ Never write a bare except: that catches everything, because it hides real bugs.
 
 Part 2: Language and standard-library APIs
 
-The standard library ("stdlib") is the set of modules that come with Python: json, csv, pathlib, datetime, os... no installing needed.
+The standard library ("stdlib") is the set of modules that come with Python: json, csv, pathlib, datetime no installing needed.
+
+
+Python's Standard Library is a vast collection of modules and packages that come
+bundled with python, providing a wide range of functionalities out of the box.
+here's an overview of some of the most commonly
+used modules and packages in the python standard library.
+
 
 how to read documentation: help() and visit https://docs.python.org/3/library/
 '''
 
 import json
 
-help(json.dump) # this shows the 4 things: call, arguments, result, failure
+# help(json.dump) # this shows the 4 things: call, arguments, result, failure
 
 '''
 pathlib: working with file paths
 
-A modern, friendlier way to work with files than plain open():
+file handling is a crucial part of any programming language. Python provides built-in functions and methods to read
+from and write to files, both text and binary. this lesson will cover the basics of file handling,
+ including reading and writing text files and binary files.
+
+A modern, friendlier way to work with files than plain open(): plain open() is a function,
+ pathlib is a module with classes and methods.
+pathlib.Path objects represent files and directories, 
+and have methods to read/write them, check if they exist, and more.
+
+A file is not just a text inside your code it is the address of a file on the machine
+
+Lesson: Why do we need pathlib?
+
+In Module 3, we worked with files using open(). 
+That works. But when you work with files, you need to do more than read and write:
+
+Does the file exist?
+What's the file's name or extension (.txt, .csv)?
+Make a folder
+List all files in a folder
+Build a path like data/students.csv
+
+The old way needs different tools for each job: open() It's messy.
+
+pathlib puts everything about a file in ONE object. You make a Path once, then ask it to do things.
+
+Comparison:
+the old way is like having a separate remote for the TV, decoder, fan and AC. pathlib is one universal remote.
+pathlib puts everything about a file in ONE object. You make a Path once, then ask it to do things.
 '''
 
-# from pathlib import Path
+from pathlib import Path
+
+# p = Path('note.txt') #txt is 
+
+# print(p.exists())
+# p.write_text('helo')
+# print(p.exists())
+# print(p.read_text())
+# print(p.name)
+# print(p.stem)
+# print(p.suffix)
+
+#the 4 contract
+# try:
+#     p = Path('note.txt')
+#     print(p.read_text())
+# except FileNotFoundError:
+#     print('file doesnot exist')
+
+'''
+🏁 Classwork (small)
+Make a Path for "diary.txt". Print whether it exists.
+Write "Today I learned pathlib" into it.
+Read it back and print it.
+Print its name, stem and suffix.
+Make a folder called "backup", then write the same text into backup/diary.txt using /.
+⭐ List all .txt files in your folder.
+'''
+new_directory = 'package'
+
+# newfile = Path('diary.txt')
+# print(newfile.exists())
+# newfile.write_text( "Today I learned pathlib")
+# print(newfile.read_text())
+# print(newfile.name, newfile.stem, newfile.suffix)
+
+# Path("backup").mkdir(exist_ok=True) #this
+# (Path("backup") / "diary.txt").write_text("Today I learned pathlib")
+
+# for f in Path(".").glob("*.txt"):
+#     print(f.name)
+
+
+
+
+
+import os
+# print(os.mkdir("data"))
+# print(os.makedirs("data", exist_ok=True)) 
+print(Path('school/class').mkdir(parents=True, exist_ok=True))    # no error, even if it exists
+
+
+
+
+
 
 # p = Path("notes.txt")
 
@@ -143,3 +232,95 @@ Failure	json.JSONDecodeError if the text isn’t valid JSON
 # except json.JSONDecodeError as error:
 #     print("Not valid JSON:", error)
 # Not valid JSON: Expecting value: line 1 column 1 (char 0)
+
+import datetime
+
+# today = datetime.date.today()
+# print(today)
+
+# date = datetime.date(2026, 11, 18)
+# print(date)
+
+# now = datetime.datetime.now()
+# now= now.strftime('%H:%M:%S')
+# print(now)
+
+# d = now.strptime("25/12/2026", "%d/%m/%Y")
+# print(d)                               # 2026-12-25 00:00:00
+
+# try:
+#     datetime.datetime.strptime("25-12-2026", "%d/%m/%Y")
+#     print('correct date format')
+# except ValueError:
+#     print('wrong date format')
+
+
+# import json
+
+# try:
+#     json.loads("hello")
+# except json.JSONDecodeError as error:
+#     print("Not valid JSON:", error)
+# Not valid JSON: Expecting value: line 1 column 1 (char 0)
+
+'''
+"System-ish APIs: talking to the machine and to other programs on it"
+In simple words: your Python program asking the computer for things.
+
+Python can ask the computer:
+
+What Python asks	                    Topic in the bullet	            Python tool
+"Save or read this file"	            files	                        pathlib / open()
+"What settings do you have?"	        environment	                    os.environ
+"What time is it? Wait 2 seconds."	    time	                        time
+"Run another program for me"	        process                     	subprocess
+
+That's it: 4 small things. You already know files from the pathlib lesson, so only 3 are new.
+
+Comparison: your Python program is like a worker in an office. Sometimes it needs to:
+
+open the filing cabinet (files)
+check the notice board (environment)
+look at the wall clock (time)
+ask another worker to do a job (another program)
+
+2. Environment: the computer's notice board
+What is it?
+
+Your computer keeps settings that any program can read. 
+They're called environment variables. Each one has a name and a value, just like a dictionary.
+
+Windows already has some, for example:
+
+USERNAME → your Windows username
+COMPUTERNAME → your computer's name
+'''
+
+#how to read evironment variable
+import os
+
+print(os.environ.get("USERNAME"))       # e.g. USER
+print(os.environ.get("COMPUTERNAME"))   # e.g. DESKTOP-AB12CD
+
+'''
+Why do we need this?
+
+To keep secrets out of the code.
+
+Imagine your program uses a password or a Paystack key.
+ If you write it inside the code and share the code on GitHub, everyone can see it. 
+ Instead, the password goes in an environment variable on your computer, and the code just reads it:
+
+Instead, the password goes in an environment variable on your computer.
+os.environ works like a dictionary, so you use .get() the same way.
+
+'''
+#reads it:
+# import os
+
+# password = os.environ.get("MY_PASSWORD")
+
+# #What if it doesn't exist? (the failure)
+# print(os.environ.get("SCHOOL_NAME"))                  # None (no crash)
+# print(os.environ.get("SCHOOL_NAME", "Python Class"))  # Python Class (a default)
+# print(os.environ["SCHOOL_NAME"])                      # ❌ KeyError (crash)
