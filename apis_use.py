@@ -228,7 +228,7 @@ Failure	json.JSONDecodeError if the text isn’t valid JSON
 # import json
 
 # try:
-#     json.loads("hello")
+#     json.loads("hello") 
 # except json.JSONDecodeError as error:
 #     print("Not valid JSON:", error)
 # Not valid JSON: Expecting value: line 1 column 1 (char 0)

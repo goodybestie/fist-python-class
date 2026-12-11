@@ -1,0 +1,40 @@
+{
+    "Account": {
+        "1000000001": {
+            "name": "Goodness",
+            "pin": "3018",
+            "balance": 200.0,
+            "transactions": [
+                {
+                    "type": "deposit",
+                    "amount": "100.0"
+                },
+                {
+                    "type": "deposit",
+                    "amount": 300.0
+                },
+                {
+                    "type": "withdraw",
+                    "amount": 100.0
+                },
+                {
+                    "type": "transfer_out",
+                    "amount": 100.0,
+                    "to": "1000000002"
+                }
+            ]
+        },
+        "1000000002": {
+            "name": "Bassey",
+            "pin": "2002",
+            "balance": 100.0,
+            "transactions": [
+                {
+                    "type": "transfer_in",
+                    "amount": 100.0,
+                    "from": "1000000001"
+                }
+            ]
+        }
+    }
+}
