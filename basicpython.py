@@ -1242,14 +1242,14 @@ System-ish APIs: talking to the machine and to other programs on it
 # print(os.environ.get('SCHOOL_NAME'))
 # print(os.environ.get('RAM'))
 
-import time
+# import time
 
-# time.sleep(3)  
-# print('go to bed')
+# # time.sleep(3)  
+# # print('go to bed')
 
-#subprocess or a thin process
-import subprocess
-import sys
+# #subprocess or a thin process
+# import subprocess
+# import sys
 
 
 '''
@@ -1265,11 +1265,107 @@ result.returncode                   	0 = success; any other number = it failed
 '''
 
 # this is the same as typing python version in your terminal
-result = subprocess.run([sys.executable, '--version'], capture_output=True, text=True)
+# result = subprocess.run([sys.executable, '--version'], capture_output=True, text=True)
 
-print(result.stdout)
-print(result.returncode)
+# print(result.stdout)
+# print(result.returncode)
 
 
 # start = time.perf_counter() #start the stopwatch
 # print(start)
+
+
+'''
+
+1. What Network APIs are.
+2. What HTTP is and how it works.
+3. Making HTTP requests using Python.
+4. Understanding HTTP status codes.
+5. Converting JSON responses into Python dictionaries.
+6. Handling missing keys in API responses.
+7. Understanding HTML error pages versus JSON responses.
+'''
+'''
+What is HTTPs and how it works
+HTTP stands for Hypertext Transfer Protocol.
+
+HTTP is a communication protocol that defines how information is requested and transferred between
+clients and servers over a network.
+
+A protocol is simply a set of rules that devices and applications follow when communicating.
+
+When you visit a website, your browser communicates with a web server using HTTP or its secure version, HTTPS.
+
+When your Python application communicates with an API, it can also use HTTP or HTTPS.
+
+'''
+#made an http request against a public api(no key)
+import requests
+
+# response = requests.get('https://jsonplaceholder.typicode.com/posts/1')
+# print(response)
+
+#converting json into a python object
+#json convert data into into a python object
+
+# try:
+#     response = requests.get('https://jsonplaceholder.typicode.com/posts/1')
+#     data = response.json()
+#     print('phone-number:', data['phone'])
+# except KeyError:
+#     print('data key not found')
+
+
+
+
+# print(data)
+# for i in data:
+#     print(i)
+
+# print("Title:", data['title'])
+# print("Body:", data['body'])
+
+#html error page vs json
+
+# response = requests.get('https://example.com')
+
+# print(response.headers.get('Content-Type'))
+
+# response = requests.get('https://jsonplaceholder.typicode.com/posts/1')
+# print(response.headers.get('Content-Type'))
+
+response = requests.get('https://jsonplaceholder.typicode.com/users')
+data = response.json()
+# print(data)
+
+
+new_data_collection = []
+
+for item in data:
+    new_data_collection.append({
+        "name": item['name'],
+        "username": item['username'],
+        "email": item['email'],
+        "address": item['address']['street'],
+    })
+
+# print(new_data_collection)
+
+import json
+
+try:
+    with open('user.json', 'w',) as file:
+        json.dump(new_data_collection, file, indent=4)
+except:
+    print('error-found')
+
+with open('user.json', 'r',) as file:
+    content = json.load(file)
+    # print(content)
+    for data in content:
+        print({
+             "name": data['name'],
+             "username": data['username'],
+             "email": data['email'],
+             "address": data['address'],
+        })
