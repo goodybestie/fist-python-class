@@ -1300,7 +1300,7 @@ When your Python application communicates with an API, it can also use HTTP or H
 
 '''
 #made an http request against a public api(no key)
-import requests
+# import requests
 
 # response = requests.get('https://jsonplaceholder.typicode.com/posts/1')
 # print(response)
@@ -1334,38 +1334,143 @@ import requests
 # response = requests.get('https://jsonplaceholder.typicode.com/posts/1')
 # print(response.headers.get('Content-Type'))
 
-response = requests.get('https://jsonplaceholder.typicode.com/users')
-data = response.json()
-# print(data)
+# response = requests.get('https://jsonplaceholder.typicode.com/users')
+# data = response.json()
+# # print(data)
 
 
-new_data_collection = []
+# new_data_collection = []
 
-for item in data:
-    new_data_collection.append({
-        "name": item['name'],
-        "username": item['username'],
-        "email": item['email'],
-        "address": item['address']['street'],
-    })
+# for item in data:
+#     new_data_collection.append({
+#         "name": item['name'],
+#         "username": item['username'],
+#         "email": item['email'],
+#         "address": item['address']['street'],
+#     })
 
-# print(new_data_collection)
+# # print(new_data_collection)
 
-import json
+# import json
 
-try:
-    with open('user.json', 'w',) as file:
-        json.dump(new_data_collection, file, indent=4)
-except:
-    print('error-found')
+# try:
+#     with open('user.json', 'w',) as file:
+#         json.dump(new_data_collection, file, indent=4)
+# except:
+#     print('error-found')
 
-with open('user.json', 'r',) as file:
-    content = json.load(file)
-    # print(content)
-    for data in content:
-        print({
-             "name": data['name'],
-             "username": data['username'],
-             "email": data['email'],
-             "address": data['address'],
-        })
+# with open('user.json', 'r',) as file:
+#     content = json.load(file)
+#     # print(content)
+#     for data in content:
+#         print({
+#              "name": data['name'],
+#              "username": data['username'],
+#              "email": data['email'],
+#              "address": data['address'],
+#         })
+
+
+'''
+Classes and Objects
+
+Object-Oriented Programming(OOP) is a programming paradigm that uses 'objects' to design applications
+and computer programs. OOP allows for modeling real-world scenarios classes and objects. 
+This lesson covers the basics of creating
+classes and objects, including instance variables and methods.
+'''
+
+#A class is a blue print for creating objects. Attributes, methods
+
+class Car:
+    pass
+
+spider=Car()
+spider.windows=4
+print(spider.windows)
+lexus=Car()
+lexus.door=4
+# print(lexus.windows)
+# print(dir(lexus))
+
+##init is a constructor we can use to perform some certain attribute
+
+#instances variables
+ #constructor method (use to define attribute) (self keyword is used to access instance variable) 
+# self refers to the particular object using the method.
+# class Dog:
+#     #instances variables
+#     def __init__(self, name, age):
+#         self.name= name
+#         self.age= age
+
+#     #instaces method
+#     def bark(self):
+#         return f"{self.name} is barking"
+        
+# my_dog= Dog('Bingo', 10)
+# print(my_dog.bark())
+
+#a simple bank transaction
+class BankAccount:
+    def __init__(self, name, balance=0):
+        self.name=name
+        self.balance=balance
+
+    def deposit(self, amount):
+      self.balance += amount
+      return f'{self.name} {amount} is deposited. New balance: {self.balance}'
+
+    def withdrawal(self, amount):
+        if amount>self.balance:
+           return 'insufficient funds'
+        else:
+             self.balance -= amount 
+             return f'{amount} withdrawn. New balance: {self.balance}'
+        
+        
+
+user1=BankAccount('goody', 5000)
+user2 = BankAccount("inyene", 3000)
+
+# print(user1.deposit(1000), user1.withdrawal(200))
+# print(user2.deposit(3000), user1.withdrawal(400))
+
+class Books:
+    def __init__(self, title, author):
+        self.title=title
+        self.author=author
+
+    def display_info(self):
+        return f'{self.title} by {self.author}'
+
+author1 = Books('The Prophet', 'Joel')
+author2 = Books('The Virtuous Woman', 'Goodness')
+
+# print(author1.display_info())
+# print(author2.display_info())
+
+
+#create a library that stores the  book
+
+class Library:
+    def __init__(self):
+        self.books = []
+
+    def book_shelfs(self, book):
+        self.books.append(book)
+
+    def show_books(self):
+        for book in self.books:
+            print(book.display_info())
+
+my_library = Library()
+
+my_library.book_shelfs(author1)
+my_library.book_shelfs(author2)
+
+my_library.show_books()
+
+
+
+
