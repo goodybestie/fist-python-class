@@ -1472,5 +1472,41 @@ my_library.book_shelfs(author2)
 my_library.show_books()
 
 
+#create a classroom
+
+class Student:
+
+    def __init__(self, name, score):
+        self.name = name
+        self.score = score
+
+Student1 = Student('Goodness', 85)
+Student2 = Student('Good', 40)
+Student3 = Student('Goody', 30)
+
+
+
+class ClassRoom:
+    def __init__(self):
+        self.students = []
+
+    def add_student(self, student):
+        self.students.append(student)
+
+    def show_students(self):
+        for student in self.students:
+            print(f"{student.name}: {student.score}")
+
+all_student = ClassRoom()
+
+all_student.add_student(Student1)
+all_student.add_student(Student2)
+all_student.add_student(Student3)
+
+all_student.show_students()
+           
+
+
+
 
 
