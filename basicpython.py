@@ -1412,40 +1412,40 @@ lexus.door=4
 # print(my_dog.bark())
 
 #a simple bank transaction
-class BankAccount:
-    def __init__(self, name, balance=0):
-        self.name=name
-        self.balance=balance
+# class BankAccount:
+#     def __init__(self, name, balance=0):
+#         self.name=name
+#         self.balance=balance
 
-    def deposit(self, amount):
-      self.balance += amount
-      return f'{self.name} {amount} is deposited. New balance: {self.balance}'
+#     def deposit(self, amount):
+#       self.balance += amount
+#       return f'{self.name} {amount} is deposited. New balance: {self.balance}'
 
-    def withdrawal(self, amount):
-        if amount>self.balance:
-           return 'insufficient funds'
-        else:
-             self.balance -= amount 
-             return f'{amount} withdrawn. New balance: {self.balance}'
+#     def withdrawal(self, amount):
+#         if amount>self.balance:
+#            return 'insufficient funds'
+#         else:
+#              self.balance -= amount 
+#              return f'{amount} withdrawn. New balance: {self.balance}'
         
         
 
-user1=BankAccount('goody', 5000)
-user2 = BankAccount("inyene", 3000)
+# user1=BankAccount('goody', 5000)
+# user2 = BankAccount("inyene", 3000)
 
 # print(user1.deposit(1000), user1.withdrawal(200))
 # print(user2.deposit(3000), user1.withdrawal(400))
 
-class Books:
-    def __init__(self, title, author):
-        self.title=title
-        self.author=author
+# class Books:
+#     def __init__(self, title, author):
+#         self.title=title
+#         self.author=author
 
-    def display_info(self):
-        return f'{self.title} by {self.author}'
+#     def display_info(self):
+#         return f'{self.title} by {self.author}'
 
-author1 = Books('The Prophet', 'Joel')
-author2 = Books('The Virtuous Woman', 'Goodness')
+# author1 = Books('The Prophet', 'Joel')
+# author2 = Books('The Virtuous Woman', 'Goodness')
 
 # print(author1.display_info())
 # print(author2.display_info())
@@ -1453,60 +1453,232 @@ author2 = Books('The Virtuous Woman', 'Goodness')
 
 #create a library that stores the  book
 
-class Library:
-    def __init__(self):
-        self.books = []
+# class Library:
+#     def __init__(self):
+#         self.books = []
 
-    def book_shelfs(self, book):
-        self.books.append(book)
+#     def book_shelfs(self, book):
+#         self.books.append(book)
 
-    def show_books(self):
-        for book in self.books:
-            print(book.display_info())
+#     def show_books(self):
+#         for book in self.books:
+#             print(book.display_info())
 
-my_library = Library()
+# my_library = Library()
 
-my_library.book_shelfs(author1)
-my_library.book_shelfs(author2)
+# my_library.book_shelfs(author1)
+# my_library.book_shelfs(author2)
 
-my_library.show_books()
+# my_library.show_books()
 
 
 #create a classroom
 
-class Student:
+# class Student:
 
-    def __init__(self, name, score):
-        self.name = name
-        self.score = score
+#     def __init__(self, name, score): 
+#         self.name = name
+#         self.score = score
 
-Student1 = Student('Goodness', 85)
-Student2 = Student('Good', 40)
-Student3 = Student('Goody', 30)
+# Student1 = Student('Goodness', 85)
+# Student2 = Student('Good', 40)
+# Student3 = Student('Goody', 30)
+ 
 
 
+# class ClassRoom:
+#     def __init__(self):
+#         self.students = []
 
-class ClassRoom:
-    def __init__(self):
-        self.students = []
+#     def add_student(self, student):
+#         self.students.append(student)
 
-    def add_student(self, student):
-        self.students.append(student)
+#     def show_students(self):
+#         for student in self.students:
+#             print(f"{student.name}: {student.score}")
 
-    def show_students(self):
-        for student in self.students:
-            print(f"{student.name}: {student.score}")
+# all_student = ClassRoom()
 
-all_student = ClassRoom()
+# all_student.add_student(Student1)
+# all_student.add_student(Student2)
+# all_student.add_student(Student3)
 
-all_student.add_student(Student1)
-all_student.add_student(Student2)
-all_student.add_student(Student3)
-
-all_student.show_students()
+# all_student.show_students()
            
+'''
+Inheritance and composition
+
+These are two important concepts in object-oriented programming.
+They help us organize code and reuse existing classes.
 
 
+A. Inheritance
+Inheritance allows one class to receive attributes and methods from another class.
+
+Think about employees in a company.
+
+Different employees may share some information:
+- Name.
+- Email.
+- Salary.
+But some employees may have additional responsibilities.
+
+Instead of repeating the same code in every class, we can create a parent class.
+
+'''
+
+# class Employee:
+#     def __init__(self, name, salary):
+#         self.name=name
+#         self.salary=salary
+
+#     def show_details(self):
+#         print(f'{self.name} is earning {self.salary} in a month')
+
+# class Manager(Employee):
+#     def manager(self):
+#         print(f'{self.name} is a manager in futurelabs')
+
+# class Developer(Employee):
+#     def developer(self):
+#         print(f'{self.name} is a developer')
+
+# manager=Manager('Edidiong', 2000)
+# developer=Developer('Goodness', 4000)
+
+# manager.manager()
+# manager.show_details()
+
+# developer.developer()
+# developer.show_details()
+
+'''
+Understanding super()
+Sometimes a child class needs to add its own attributes while still using the parent's constructor.
+
+That is where super() comes in.
+'''
+
+# class Employee:
+#     def __init__(self, name, salary):
+#         self.name=name
+#         self.salary=salary
+
+#     def show_details(self):
+#         print(f'{self.name} is earning {self.salary} in a month')
+
+# class Developer(Employee):
+#     def __init__(self, name, salary, programming_language):
+#         super().__init__(name, salary)
+#         self.programming= programming_language
+
+#     def developer(self):
+#         print(f'{self.name} is a developer she writes code using {self.programming}')
+
+# developer=Developer('Goodness', 2000, 'Python programming language')
+# developer.developer()
+# developer.show_details()
+
+'''
+. Composition
+Composition means building a class using objects of other classes.
+
+Think about a car.
+
+A car has:
+- An engine.
+- Wheels.
+- Seats.
+
+Instead of making Car inherit from Engine, we can make a car contain an engine object.
+'''
+
+# class engine:
+#     def start(self):
+#         print('engine is started')
+
+# class Car:
+#     def __init__(self):
+#         self.car= engine()
+
+#     def car_engine(self):
+#         self.car.start()
+#         print('car is moving')
+
+# moving_engine=Car()
+# moving_engine.car_engine()
+
+'''
+Question 1: Animal System (10 marks)
+
+Create a parent class called Animal.
+
+Requirements:
+1. Give it two attributes: name and color.
+2. Create a method called eat() that prints "The animal is eating.".
+3. Create two child classes called Dog and Cat.
+4. The Dog class should have a method called bark().
+5. The Cat class should have a method called meow().
+6. Create objects of both child classes.
+7. Demonstrate that both child classes can access the parent's eat() method.
+'''
+
+'''
+COMPOSITION 
+
+Question 4: Computer System (10 marks)
+
+Create three classes:
+- Processor
+- RAM
+- Computer
+
+Requirements:
+1. The Processor class should have a brand attribute and a process() method.
+2. The RAM class should have a capacity attribute and a display_info() method.
+3. The Computer class should contain a Processor object and a RAM object.
+4. Create a method called show_specifications() inside the Computer class.
+5. The method should display the processor brand and RAM capacity.
+6. Create a computer object and test it.
+'''
 
 
+'''
+Protecting your data: Rules your objects never break.
+This topic is about making sure your objects do not enter invalid states.
 
+Using validation
+Validation means checking whether data meets certain conditions before accepting it.
+
+Let's improve your bank account.
+'''
+
+class BankAccount:
+
+    def __init__(self, name, balance=0):
+        if balance < 0:
+            raise ValueError('amount must be greater than 0')
+        
+        self.name= name
+        self.balance = balance
+
+    def deposit(self, amount):
+        if amount <= 0:
+            raise ValueError('amount must be greater than 0')
+        self.balance += amount
+        print(f"successfully deposited: {amount} New balance:{self.balance}")
+
+    def withdrawal(self, amount):
+         if amount <=0 :
+             raise ValueError('amount must be greater than 0')
+         elif amount > self.balance:
+             raise ValueError('insufficient funds')
+         else:
+             self.balance -= amount
+             print(f'witdrawal successful. New balance {self.balance}')
+
+
+bank_transaction=BankAccount('Goody', 0)
+
+bank_transaction.deposit(1000)
+bank_transaction.withdrawal(200)
